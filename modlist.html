@@ -1,15 +1,62 @@
-<!doctype html>
-<html lang="zh">
-<head><meta charset="utf-8"><title>棱凝 leaning User Client — Mod List</title></head>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>棱凝 leaning — 玩家客户端 mod 清单</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+           background: #0e1116; color: #d7dde5; margin: 0; padding: 2rem; line-height: 1.6; }
+    h1 { color: #5ad1c8; }
+    h2 { color: #f0b860; border-bottom: 1px solid #2a2f3a; padding-bottom: .3rem; }
+    code { background: #1b2029; padding: .1rem .4rem; border-radius: 4px; color: #9fe3da; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { text-align: left; padding: .5rem .8rem; border-bottom: 1px solid #232934; }
+    th { color: #8aa0b6; font-weight: 600; }
+    .tag { display: inline-block; font-size: .75rem; padding: .1rem .5rem; border-radius: 999px; }
+    .req { background: #143a36; color: #5ad1c8; }
+    .opt { background: #3a2f14; color: #f0b860; }
+    .note { color: #8aa0b6; font-size: .9rem; }
+    a { color: #5ad1c8; }
+  </style>
+</head>
 <body>
-<h1>棱凝 leaning User Client · Mod List (MC 1.21.6)</h1>
-<p>用 Prism Launcher 导入 <code>mmc-pack.json</code> 后，把下面这些 mod 放进实例的 <code>mods/</code> 目录（或随包自动下载）。</p>
-<table border="1" cellpadding="6" cellspacing="0">
-  <tr><th>Mod</th><th>版本</th><th>来源</th></tr>
-  <tr><td>Fabric API</td><td>0.128.2+1.21.6</td><td><a href="https://modrinth.com/mod/fabric-api/version/0.128.2+1.21.6">Modrinth</a></td></tr>
-  <tr><td>Sodium</td><td>mc1.21.6-0.6.13-fabric</td><td><a href="https://modrinth.com/mod/sodium/version/mc1.21.6-0.6.13-fabric">Modrinth</a></td></tr>
-  <tr><td>Voxy（超视距）</td><td>0.2.4-alpha</td><td><a href="https://modrinth.com/mod/voxy/version/0.2.4-alpha">Modrinth</a></td></tr>
-  <tr><td>leaning-client（本仓库）</td><td>build from source</td><td><a href="https://github.com/1770412/leaning-user-client">repo</a></td></tr>
-</table>
+  <h1>棱凝 leaning — 玩家客户端 mod 清单（1.21.6）</h1>
+  <p class="note">目标：做成<strong>自带环境</strong>的 modpack —— 玩家导入即带 Photon 光影，零手动配置。
+     服务端菜单（钟右键 / 箱子菜单 / 商店）是单一事实来源，本包不重复实现菜单 / HUD。</p>
+
+  <h2>必装（mods/）</h2>
+  <table>
+    <tr><th>组件</th><th>作用</th><th>Modrinth</th><th>版本（1.21.6）</th></tr>
+    <tr><td><strong>leaning-user-client</strong></td><td>登录 UI 覆盖层 + 环世界接缝渲染基础版</td><td>本仓库构建</td><td>1.0.0</td></tr>
+    <tr><td>Fabric API</td><td>模组框架</td><td><code>P7dR8mSH</code></td><td>0.128.2+1.21.6</td></tr>
+    <tr><td>Sodium</td><td>渲染优化（Voxy 依赖）</td><td><code>AANobbMI</code></td><td>mc1.21.8-0.7.3（支持 1.21.6）</td></tr>
+    <tr><td>Iris</td><td>光影加载器（Voxy 依赖）</td><td><code>YL57xq9U</code></td><td>1.9.6</td></tr>
+    <tr><td>Voxy</td><td>超视距体素 LOD 渲染</td><td><code>fxxUqruK</code></td><td>0.2.4-alpha</td></tr>
+    <tr><td>Photon Shaders</td><td>默认光影包（自动启用）</td><td><code>lLqFfGNs</code></td><td>v1.3b</td></tr>
+  </table>
+
+  <h2>光影包（shaderpacks/）</h2>
+  <table>
+    <tr><th>名称</th><th>说明</th><th>状态</th></tr>
+    <tr><td>Photon Shaders v1.3b</td><td>画质高、免费、内置 Potato→Ultra 多档（4G 显存走 Low/Medium）；<strong>官方支持 Voxy</strong></td><td><span class="tag req">已定</span></td></tr>
+    <tr><td>Complementary Shaders</td><td>画质高、免费、内置 Performance 档</td><td><span class="tag opt">备选</span></td></tr>
+    <tr><td>BSL</td><td>更鲜艳、风格化</td><td><span class="tag opt">备选</span></td></tr>
+  </table>
+  <p class="note">Photon 官方兼容列表含 Voxy（volume rendering mod support），需 Iris 1.5+（本包 Iris 1.9.6）。</p>
+
+  <h2>自动启用光影</h2>
+  <p>实例根目录放 <code>config/optionsshaders.txt</code>，内容：</p>
+  <pre><code>shaderPack=photon_v1.3b.zip</code></pre>
+  <p class="note">文件名须与 <code>shaderpacks/</code> 下实际 zip 完全一致（已对齐）。Iris 启动即加载，无需玩家手动开。</p>
+
+  <h2>分发方式</h2>
+  <ul>
+    <li><strong>Modrinth .mrpack（推荐）</strong>：<code>python pack.py</code> 一键压包，双击导入，启动器自动拉取全部依赖 + Photon + 配置。需先 <code>./gradlew build</code> 产出本模组 jar。</li>
+    <li><strong>Prism / MultiMC 包</strong>：整体导入 <code>mods/</code> + <code>shaderpacks/</code> + <code>config/</code>（见 <code>mmc-pack.json</code>）。</li>
+  </ul>
+
+  <p class="note">构建本模组见 README「构建」；联网拉取依赖由打包流程处理（用户授权后执行）。</p>
 </body>
 </html>

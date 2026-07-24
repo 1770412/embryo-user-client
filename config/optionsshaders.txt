@@ -1,0 +1,5 @@
+# Iris 自动启用配置
+# Iris 启动时读取本文件，shaderPack 指向 shaderpacks/ 下某个 .zip 即自动加载该光影。
+# ⚠️ 文件名必须与 shaderpacks/ 目录中实际 zip 完全一致，否则 Iris 显示「(none)」。
+# 已对齐 Photon Shaders v1.3b（Modrinth: photon-shader / lLqFfGNs）。
+shaderPack=photon_v1.3b.zip

@@ -1,24 +1,19 @@
 {
   "schemaVersion": 1,
-  "id": "leaning-client",
-  "version": "0.1.0",
-  "name": "棱凝 leaning Client",
-  "description": "User client mod: wrap-world seam rendering, login gate UI, system menu, loot-refresh HUD.",
-  "authors": ["leaning-dev"],
-  "contact": {},
+  "id": "leaning-user-client",
+  "version": "${version}",
+  "name": "棱凝 leaning 玩家客户端增强",
+  "description": "登录 UI 覆盖层（自动弹密码框 / 记住密码 / 自动登录）+ 环世界(Torus)接缝渲染基础版。服务端为 pumpkin 1.21.6。",
+  "authors": ["棱凝 dev"],
   "license": "MIT",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
-    "main": ["com.leaning.client.LeaningClient"]
+    "client": ["dev.leaning.userclient.LeanINGUserClient"]
   },
-  "mixins": ["leaning-client.mixins.json"],
+  "mixins": ["leaning-user-client.mixins.json"],
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "1.21.6",
-    "java": ">=21"
-  },
-  "suggests": {
-    "sodium": "*",
-    "voxy": ">=0.2.0"
+    "fabric-api": "*"
   }
 }

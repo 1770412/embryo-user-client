@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.leaning.userclient.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "TorusSeamMixin"
+  ],
+  "client": [
+    "TorusSeamMixin"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.0.0",
+  "name": "棱凝 leaning 客户端增强",
+  "summary": "棱凝 leaning 玩家客户端自包含 modpack：Fabric 1.21.6 + Sodium + Iris + Voxy + Photon 光影 + 登录/环世界接缝增强。导入即带光影，零手动配置。",
+  "dependencies": [
+    { "projectId": "minecraft", "versionId": "1.21.6" },
+    { "projectId": "fabric-loader", "versionId": "0.16.14" }
+  ],
+  "files": [
+    {
+      "path": "mods/fabric-api-0.128.2+1.21.6.jar",
+      "projectId": "P7dR8mSH",
+      "versionId": "F5TVHWcE",
+      "env": { "client": "required", "server": "unsupported" },
+      "downloads": ["https://cdn.modrinth.com/data/P7dR8mSH/versions/F5TVHWcE/fabric-api-0.128.2+1.21.6.jar"]
+    },
+    {
+      "path": "mods/sodium-fabric-0.6.13+mc1.21.6.jar",
+      "projectId": "AANobbMI",
+      "versionId": "ND4ROcMQ",
+      "env": { "client": "required", "server": "unsupported" },
+      "downloads": ["https://cdn.modrinth.com/data/AANobbMI/versions/ND4ROcMQ/sodium-fabric-0.6.13+mc1.21.6.jar"]
+    },
+    {
+      "path": "mods/iris-fabric-1.9.0+mc1.21.6.jar",
+      "projectId": "YL57xq9U",
+      "versionId": "Ga9fyDY6",
+      "env": { "client": "required", "server": "unsupported" },
+      "downloads": ["https://cdn.modrinth.com/data/YL57xq9U/versions/Ga9fyDY6/iris-fabric-1.9.0+mc1.21.6.jar"]
+    },
+    {
+      "path": "mods/voxy-0.2.4-alpha.jar",
+      "projectId": "fxxUqruK",
+      "versionId": "PUzawk52",
+      "env": { "client": "required", "server": "unsupported" },
+      "downloads": ["https://cdn.modrinth.com/data/fxxUqruK/versions/PUzawk52/voxy-0.2.4-alpha.jar"]
+    },
+    {
+      "path": "shaderpacks/photon_v1.3b.zip",
+      "projectId": "lLqFfGNs",
+      "versionId": "gUv7fBPN",
+      "env": { "client": "required", "server": "unsupported" },
+      "downloads": ["https://cdn.modrinth.com/data/lLqFfGNs/versions/gUv7fBPN/photon_v1.3b.zip"]
+    },
+    {
+      "path": "mods/leaning-user-client-1.0.0.jar",
+      "env": { "client": "required", "server": "unsupported" }
+    },
+    {
+      "path": "config/optionsshaders.txt",
+      "env": { "client": "required", "server": "unsupported" }
+    }
+  ]
+}

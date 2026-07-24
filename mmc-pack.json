@@ -1,10 +1,27 @@
 {
+  "variant": "prism",
   "formatVersion": 1,
-  "name": "棱凝 leaning User Client",
-  "version": "1.21.6",
-  "uid": "com.leaning.userclient",
-  "dependencies": [
-    { "uid": "net.minecraft", "version": "1.21.6" },
-    { "uid": "net.fabricmc.fabric-loader", "version": "0.19.3" }
-  ]
+  "components": [
+    {
+      "uid": "net.minecraft",
+      "version": "1.21.6",
+      "cachedName": "Minecraft"
+    },
+    {
+      "uid": "net.fabricmc.fabric-loader",
+      "version": "0.16.14",
+      "cachedName": "Fabric Loader"
+    },
+    {
+      "uid": "org.leaning.userclient",
+      "version": "1.0.0",
+      "cachedName": "棱凝 leaning 客户端增强"
+    }
+  ],
+  "addedFiles": [
+    { "path": "mods/leaning-user-client-1.0.0.jar" },
+    { "path": "shaderpacks/" },
+    { "path": "config/optionsshaders.txt" }
+  ],
+  "notes": "mods/ 还需放入 fabric-api / sodium / iris / voxy（见 modlist.html 与 README「自带环境」）。shaderpacks/ 放默认光影包，config/optionsshaders.txt 指向它��实现自动启用。"
 }
