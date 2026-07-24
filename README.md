@@ -1,36 +1,27 @@
-# EMBRYO User Client (framework v0.1)
+# EMBRYO User Client
 
-Player client for connecting to the EMBRYO// server — a modded vanilla Minecraft client.
-**This is a framework skeleton**, not a finished product. Specific behaviors are confirmed later by the project owner.
+Player client for the EMBRYO// server — a modded vanilla Minecraft client.
 
-## Stack
-- Minecraft Java Edition (vanilla rendering)
-- Fabric loader
-- Sodium (performance)
-- Voxy (super view-distance, does NOT load chunks) — **TODO: requires MC ≥ 1.21.6; version pending** (see below)
-- `embryo-client` — our framework mod (seam rendering / login+menu UI hooks / HUD)
+## Stack (MC 1.21.6)
+- Minecraft Java Edition 1.21.6 (vanilla rendering)
+- Fabric loader 0.19.3
+- Fabric API 0.128.2+1.21.6
+- Sodium 0.6.13 (mc1.21.6)
+- Voxy 0.2.4-alpha — super view-distance: bakes the world into voxels, does NOT load/simulate chunks
+- embryo-client (this repo) — wrap-world seam, login gate UI, system menu, loot-refresh HUD
 
-## Architecture
-See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the full framework (server mechanics, client modules, open decisions).
+## Install (Prism Launcher)
+1. Import `mmc-pack.json` (sets MC 1.21.6 + Fabric).
+2. Drop the mods from `modlist.html` into the instance `mods/` folder (or let the pack pull them).
+3. Multiplayer → add server → `<Pumpkin server address>`.
+4. Join: you'll be frozen until you log in (offline account), then explore the finite wrapping map.
 
-## Install (players)
-1. Install Minecraft Java Edition.
-2. Install Prism Launcher (or any Fabric-capable launcher).
-3. Import `mmc-pack.json` (Prism reads it) — it pulls Minecraft 1.21.3 + Fabric loader + Fabric API + Sodium automatically.
-4. Build & drop `embryo-client.jar` (from this repo) into `mods/`.
-5. Multiplayer → add server → address `<EMBRYO server address>`.
-6. Join to enter the pre-made large finite wrapping map.
+## Permissions
+Enforced server-side (Pumpkin): normal players default to no op; operator granted via ops config. The client contains NO permission system.
 
-## Build the mod (developers)
-Requires JDK 21 + Gradle (Fabric Loom).
-```
-./gradlew build        # outputs build/libs/embryo-client-0.1.0-framework.jar
-```
-Config lives in `config/embryo-client.json` (generated on first run): `wrapRadius` (Overworld finite radius; Nether/End = 8x), `seamRender`, `loginGate`.
+## Repo layout
+- `src/` — embryo-client Fabric mod (Java)
+- `mmc-pack.json`, `modlist.html` — launcher pack
+- `ARCHITECTURE.md` — full framework (server mechanics, client modules, open decisions)
 
-## Open decisions (owner to confirm)
-- MC version / super-distance: Voxy needs ≥ 1.21.6; current target is 1.21.3.
-- Login backend (offline self-built accounts vs Mojang).
-- Per-mechanic numbers (refresh cadence, regen rate, shop tax, etc.).
-
-> The client contains NO permission system — permissions/security are enforced server-side.
+> This repo is a modpack / launch setup, not a from-scratch render engine.

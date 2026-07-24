@@ -1,19 +1,24 @@
 {
   "schemaVersion": 1,
   "id": "embryo-client",
-  "version": "${version}",
-  "name": "EMBRYO User Client",
-  "description": "Framework mod for EMBRYO//: seam rendering for the wrapping world, login/menu UI hooks, HUD. Specific behaviors confirmed later.",
-  "authors": ["embryo"],
+  "version": "0.1.0",
+  "name": "EMBRYO Client",
+  "description": "User client mod: wrap-world seam rendering, login gate UI, system menu, loot-refresh HUD.",
+  "authors": ["embryo-dev"],
+  "contact": {},
   "license": "MIT",
-  "environment": "client",
+  "environment": "*",
   "entrypoints": {
-    "client": ["com.embryo.client.EmbryoClient"]
+    "main": ["com.embryo.client.EmbryoClient"]
   },
+  "mixins": ["embryo-client.mixins.json"],
   "depends": {
     "fabricloader": ">=0.16.0",
-    "minecraft": "1.21.3",
-    "fabric-api": "*"
+    "minecraft": "1.21.6",
+    "java": ">=21"
   },
-  "mixins": ["embryo-client.mixins.json"]
+  "suggests": {
+    "sodium": "*",
+    "voxy": ">=0.2.0"
+  }
 }

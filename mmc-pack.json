@@ -1,10 +1,10 @@
 {
   "formatVersion": 1,
-  "components": [
-    { "uid": "net.minecraft", "version": "1.21.3", "important": true },
-    { "uid": "net.fabricmc.fabric-loader", "version": "0.16.10", "important": true },
-    { "uid": "fabric-api", "version": "0.114.1+1.21.3", "important": true },
-    { "uid": "sodium", "version": "mc1.21.3-0.6.13-fabric", "important": false },
-    { "uid": "embryo-client", "version": "0.1.0-framework", "important": true }
+  "name": "EMBRYO User Client",
+  "version": "1.21.6",
+  "uid": "com.embryo.userclient",
+  "dependencies": [
+    { "uid": "net.minecraft", "version": "1.21.6" },
+    { "uid": "net.fabricmc.fabric-loader", "version": "0.19.3" }
   ]
 }
