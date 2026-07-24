@@ -1,6 +1,6 @@
-# EMBRYO User Client
+# 棱凝 leaning User Client
 
-Player client for the EMBRYO// server — a modded vanilla Minecraft client.
+Player client for the 棱凝 leaning server — a modded vanilla Minecraft client.
 
 ## Stack (MC 1.21.6)
 - Minecraft Java Edition 1.21.6 (vanilla rendering)
@@ -8,7 +8,7 @@ Player client for the EMBRYO// server — a modded vanilla Minecraft client.
 - Fabric API 0.128.2+1.21.6
 - Sodium 0.6.13 (mc1.21.6)
 - Voxy 0.2.4-alpha — super view-distance: bakes the world into voxels, does NOT load/simulate chunks
-- embryo-client (this repo) — wrap-world seam, login gate UI, system menu, loot-refresh HUD
+- leaning-client (this repo) — wrap-world seam, login gate UI, system menu, loot-refresh HUD
 
 ## Install (Prism Launcher)
 1. Import `mmc-pack.json` (sets MC 1.21.6 + Fabric).
@@ -20,7 +20,7 @@ Player client for the EMBRYO// server — a modded vanilla Minecraft client.
 Enforced server-side (Pumpkin): normal players default to no op; operator granted via ops config. The client contains NO permission system.
 
 ## Repo layout
-- `src/` — embryo-client Fabric mod (Java)
+- `src/` — leaning-client Fabric mod (Java)
 - `mmc-pack.json`, `modlist.html` — launcher pack
 - `ARCHITECTURE.md` — full framework (server mechanics, client modules, open decisions)
 

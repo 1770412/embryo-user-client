@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "com.embryo.client.mixin",
+  "package": "com.leaning.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [],
   "client": []

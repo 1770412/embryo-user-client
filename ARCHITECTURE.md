@@ -1,10 +1,10 @@
-# EMBRYO// 架构框架（Framework v0.2）
+# 棱凝 leaning 架构框架（Framework v0.2）
 
 > 框架骨架，参考现成方案搭好分层与模块边界。具体数值/行为待进一步确认，不在本框架内定死。
 
 ## 0. 已确认决策（2026-07-24 更新）
 - **服务端**：Pumpkin（Rust），需从 1.21.3 升级到 **1.21.6+**（WSL 重建对应版本）——因为 Voxy 需要客户端 ≥1.21.6，而客户端与服务端协议必须一致。Pumpkin 目标追踪最新 MC，故存在 1.21.6+ 构建；升级代价主要是 WSL 重建 + 回调联调。若某 1.21.6 精确版暂缺，则取最近可用 ≥1.21.6 版本。
-- **客户端**：MC **1.21.6** + Fabric loader 0.19.3 + Fabric API 0.128.2+1.21.6 + Sodium 0.6.13 + **Voxy 0.2.4-alpha** + 自研 `embryo-client` mod。
+- **客户端**：MC **1.21.6** + Fabric loader 0.19.3 + Fabric API 0.128.2+1.21.6 + Sodium 0.6.13 + **Voxy 0.2.4-alpha** + 自研 `leaning-client` mod。
 - **超视距**：采用 Voxy（烘焙体素八叉树，不加载/模拟区块）——契合"超大预制地图 + 超视距但不加载区块"。
 - **登录账号**：自建离线账号库（SQLite），不依赖正版验证。服务端 auth 门禁冻结未登录玩家。
 - **结构箱子刷新**：参考饥饿游戏（Hunger Games）——玩家开箱取走物品后，箱面显示**固定倒计时**，到点重置战利品。
@@ -13,13 +13,13 @@
 
 ## 1. 总体分层
 ```
-[ 用户客户端 ]   MC 1.21.6 + Fabric + Sodium + Voxy + embryo-client(mod)
+[ 用户客户端 ]   MC 1.21.6 + Fabric + Sodium + Voxy + leaning-client(mod)
        │   TCP 25565 (MC 协议) / 可选 RCON
 [ 服务端核心 ]   Pumpkin 1.21.6+  (protocol + world host, 轻量)
        │   Rust mechanics 框架 (事件钩子)
 [ 机制模块 ]     auth / permissions / shops / menu / loot_refresh / regen / world-wrap
        │   RCON / HTTP
-[ 管理/自动化 ]  Node 面板(现有) + embryo-console(Rust RCON 控制台, 私有)
+[ 管理/自动化 ]  Node 面板(现有) + leaning-console(Rust RCON 控制台, 私有)
 ```
 
 ## 2. 服务端机制框架（扩展 Pumpkin 源码，Rust）
@@ -42,9 +42,9 @@ enum GameEvent { PlayerJoin, PlayerMove, BlockBreak, ChestInteract, DimensionCha
 - **regen（资源缓慢恢复）** 参考 resource-regen：地层模拟 tick，缓慢恢复被破坏的矿 / 方块。
 - **world-wrap（环世界）** 自定义：主世界有限半径 `R`，坐标 wrap（环面拓扑）；下界 / 末地半径 = `8R`（主世界 1/8 比例的八倍限制）。框架提供 world-border + wrap 变换 + 边界外复制渲染（客户端 seam 模块配合）。
 
-## 3. 用户客户端（embryo-user-client，模组包）
-- MC 1.21.6 + Fabric 0.19.3 + Fabric API 0.128.2 + Sodium 0.6.13 + Voxy 0.2.4-alpha + 自研 `embryo-client` mod。
-- `embryo-client` 模块：
+## 3. 用户客户端（leaning-user-client，模组包）
+- MC 1.21.6 + Fabric 0.19.3 + Fabric API 0.128.2 + Sodium 0.6.13 + Voxy 0.2.4-alpha + 自研 `leaning-client` mod。
+- `leaning-client` 模块：
   - `render/seam`：边界外按 wrap 距离偏移复制一份世界，消除接缝（配置 wrap 尺寸）。
   - `auth/ui`：登录提示 GUI（由服务端 auth 门禁驱动）。
   - `menu/ui`：系统菜单 GUI（回死亡点 / 传送点 / 商店），配合服务端 menu 钩子。

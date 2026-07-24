@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "id": "embryo-client",
+  "id": "leaning-client",
   "version": "0.1.0",
-  "name": "EMBRYO Client",
+  "name": "棱凝 leaning Client",
   "description": "User client mod: wrap-world seam rendering, login gate UI, system menu, loot-refresh HUD.",
-  "authors": ["embryo-dev"],
+  "authors": ["leaning-dev"],
   "contact": {},
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.embryo.client.EmbryoClient"]
+    "main": ["com.leaning.client.LeaningClient"]
   },
-  "mixins": ["embryo-client.mixins.json"],
+  "mixins": ["leaning-client.mixins.json"],
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "1.21.6",

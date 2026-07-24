@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
-  "name": "EMBRYO User Client",
+  "name": "棱凝 leaning User Client",
   "version": "1.21.6",
-  "uid": "com.embryo.userclient",
+  "uid": "com.leaning.userclient",
   "dependencies": [
     { "uid": "net.minecraft", "version": "1.21.6" },
     { "uid": "net.fabricmc.fabric-loader", "version": "0.19.3" }
